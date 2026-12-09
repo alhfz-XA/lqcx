@@ -416,7 +416,7 @@ class CameraEngine(
                 if (range != null) set(CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION, exposure.coerceIn(range.lower, range.upper))
                 set(CaptureRequest.JPEG_ORIENTATION, jpegOrientation())
             }
-            currentSession.capture(capture.build(), object : CameraCaptureSession.CaptureCallback() 
+            currentSession.capture(capture.build(), object : CameraCaptureSession.CaptureCallback() {
                 override fun onCaptureCompleted(session: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
                     applyRequest()
                 }
